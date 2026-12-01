@@ -181,8 +181,19 @@ export default {
       ];
     },
     filteredTables() {
-      if (this.statusFilter === 'all') return this.tables;
-      return this.tables.filter((item) => item.status === this.statusFilter);
+      if (this.statusFilter !== 'all') {
+        return this.tables.filter((item) => item.status === this.statusFilter);
+      }
+      const statusOrder = {
+        failed: 0,
+        completed: 1,
+        skipped: 2,
+        processing: 3,
+        pending: 4,
+      };
+      return [...this.tables].sort(
+        (a, b) => (statusOrder[a.status] ?? 4) - (statusOrder[b.status] ?? 4)
+      );
     },
   },
   methods: {
