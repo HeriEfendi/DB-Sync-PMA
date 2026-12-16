@@ -8,7 +8,9 @@
         :class="`app-toast-${toast.type}`"
       >
         <span class="toast-icon" aria-hidden="true">
-          {{ toast.type === 'success' ? '✓' : toast.type === 'error' ? '!' : 'i' }}
+          <Check v-if="toast.type === 'success'" :size="13" />
+          <AlertCircle v-else-if="toast.type === 'error'" :size="13" />
+          <Info v-else :size="13" />
         </span>
         <div class="toast-copy">
           <strong>{{ toast.title }}</strong>
@@ -20,7 +22,7 @@
           :aria-label="`Tutup notifikasi: ${toast.title}`"
           @click="$emit('dismiss', toast.id)"
         >
-          ×
+          <X :size="14" aria-hidden="true" />
         </button>
       </article>
     </TransitionGroup>
@@ -28,6 +30,8 @@
 </template>
 
 <script setup>
+import { Check, AlertCircle, Info, X } from 'lucide-vue-next';
+
 defineProps({
   toasts: {
     type: Array,

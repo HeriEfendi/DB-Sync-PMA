@@ -9,18 +9,15 @@
         @click="showSyncStates = !showSyncStates"
       >
         <span class="states-title-wrap">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 8v4l3 3"></path><circle cx="12" cy="12" r="9"></circle>
-          </svg>
+          <Clock :size="14" aria-hidden="true" />
           <span class="states-title">State &amp; ID Sync Terakhir per Tabel</span>
           <span class="state-count">{{ syncTableStates.length }}</span>
         </span>
-        <svg class="toggle-chevron" :class="{ open: showSyncStates }" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="m6 9 6 6 6-6"></path>
-        </svg>
+        <ChevronDown class="toggle-chevron" :class="{ open: showSyncStates }" :size="16" aria-hidden="true" />
       </button>
       <button
         v-if="showSyncStates"
+        type="button"
         class="btn btn-ghost btn-xs text-rose"
         title="Reset semua riwayat sync state"
         @click="$emit('reset-all')"
@@ -50,7 +47,7 @@
             </td>
             <td class="text-muted">{{ formatDate(st.lastSyncTime) }}</td>
             <td>
-              <button class="btn btn-danger btn-xs" title="Reset state tabel ini" @click="$emit('reset-state', st)">
+              <button type="button" class="btn btn-danger btn-xs" title="Reset state tabel ini" @click="$emit('reset-state', st)">
                 Reset
               </button>
             </td>
@@ -67,6 +64,7 @@
 
 <script setup>
 import { ref, computed, watch, onUnmounted } from 'vue';
+import { ChevronDown, Clock } from 'lucide-vue-next';
 import { formatDate } from '../../utils/formatters.js';
 
 const props = defineProps({

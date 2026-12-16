@@ -12,6 +12,8 @@
         role="dialog"
         aria-modal="true"
         aria-label="Console log sinkronisasi"
+        tabindex="-1"
+        @keydown.esc.prevent.stop="$emit('close')"
       >
         <header class="floating-console-titlebar">
           <div class="floating-console-title">
@@ -27,7 +29,7 @@
               title="Minimalkan"
               @click="$emit('update:minimized', true)"
             >
-              −
+              <Minus :size="14" aria-hidden="true" />
             </button>
             <button
               class="window-control"
@@ -36,7 +38,7 @@
               title="Tutup"
               @click="$emit('close')"
             >
-              ×
+              <X :size="14" aria-hidden="true" />
             </button>
           </div>
         </header>
@@ -81,7 +83,7 @@
             title="Buka kembali"
             @click="$emit('update:minimized', false)"
           >
-            □
+            <Square :size="13" aria-hidden="true" />
           </button>
           <button
             class="window-control"
@@ -90,7 +92,7 @@
             title="Tutup"
             @click="$emit('close')"
           >
-            ×
+            <X :size="14" aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -100,6 +102,7 @@
 
 <script setup>
 import { computed, ref } from 'vue';
+import { Minus, Square, X } from 'lucide-vue-next';
 import LogConsole from '../LogConsole.vue';
 import SyncTableStatusSidebar from './SyncTableStatusSidebar.vue';
 

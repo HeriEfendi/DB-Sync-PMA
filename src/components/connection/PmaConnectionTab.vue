@@ -2,8 +2,9 @@
   <div class="tab-content">
     <div class="form-row">
       <div class="form-group flex-2">
-        <label class="form-label">URL PhpMyAdmin Remote</label>
+        <label class="form-label" for="pma-url">URL PhpMyAdmin Remote</label>
         <input
+          id="pma-url"
           v-model="config.url"
           type="url"
           class="form-input"
@@ -12,8 +13,9 @@
         />
       </div>
       <div class="form-group flex-1">
-        <label class="form-label">PMA Username</label>
+        <label class="form-label" for="pma-username">PMA Username</label>
         <input
+          id="pma-username"
           v-model="config.username"
           type="text"
           class="form-input"
@@ -22,8 +24,9 @@
         />
       </div>
       <div class="form-group flex-1">
-        <label class="form-label">PMA Password</label>
+        <label class="form-label" for="pma-password">PMA Password</label>
         <input
+          id="pma-password"
           v-model="config.password"
           type="password"
           class="form-input"
@@ -35,8 +38,9 @@
 
     <div class="form-row">
       <div class="form-group flex-2">
-        <label class="form-label">Database Remote</label>
+        <label class="form-label" for="pma-database">Database Remote</label>
         <input
+          id="pma-database"
           v-model="config.database"
           type="text"
           class="form-input"
@@ -45,8 +49,9 @@
         />
       </div>
       <div class="form-group flex-1">
-        <label class="form-label">Default Primary Key</label>
+        <label class="form-label" for="pma-primary-key">Default Primary Key</label>
         <input
+          id="pma-primary-key"
           v-model="config.primaryKey"
           type="text"
           class="form-input"

@@ -4,19 +4,19 @@
     <div class="console-toolbar">
       <div class="toolbar-left">
         <span class="console-title">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-          Console Log Sinkronisasi
+          <Terminal :size="15" aria-hidden="true" />
+          Console Log
         </span>
         <span class="log-count">({{ filteredLogs.length }} entri)</span>
         <button
           v-if="tableFilter"
           type="button"
-          class="inline-flex items-center gap-1 rounded bg-[#2563eb]/20 px-2 py-0.5 text-[11px] font-medium text-[#93c5fd] ring-1 ring-[#3b82f6]/40 hover:bg-[#2563eb]/30"
+          class="inline-flex items-center gap-1 rounded bg-[var(--primary-light)] px-2 py-0.5 text-[11px] font-medium text-[#c5cdff] ring-1 ring-[#7887ff]/40 hover:bg-[#7887ff]/25"
           title="Klik untuk hapus filter tabel"
           @click="$emit('clear-table-filter')"
         >
           <span class="font-mono">{{ tableFilter }}</span>
-          <span>×</span>
+          <X :size="12" aria-hidden="true" />
         </button>
       </div>
 
@@ -26,6 +26,7 @@
           <button
             v-for="lvl in ['all', 'info', 'success', 'warning', 'error']"
             :key="lvl"
+            type="button"
             class="filter-pill"
             :class="{ active: currentFilter === lvl, [lvl]: true }"
             @click="currentFilter = lvl"
@@ -38,15 +39,16 @@
           v-model="searchQuery"
           type="text"
           class="form-input search-input"
+          aria-label="Cari log"
           placeholder="Cari log..."
         />
 
-        <button class="btn btn-secondary btn-icon" title="Salin Log" @click="copyLogs">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="Salin log" title="Salin Log" @click="copyLogs">
+          <Copy :size="14" aria-hidden="true" />
         </button>
 
-        <button class="btn btn-danger btn-icon" title="Bersihkan Log" @click="$emit('clear-logs')">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        <button type="button" class="btn btn-danger btn-icon" aria-label="Bersihkan log" title="Bersihkan Log" @click="$emit('clear-logs')">
+          <Trash2 :size="14" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -69,13 +71,14 @@
       </div>
 
       <!-- Bottom spacer to prevent text clipping against bottom edge -->
-      <div class="log-bottom-spacer" style="height: 10px; min-height: 10px; flex-shrink: 0;" aria-hidden="true"></div>
+      <div class="log-bottom-spacer h-2.5 min-h-[10px] shrink-0" aria-hidden="true"></div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue';
+import { Copy, Terminal, Trash2, X } from 'lucide-vue-next';
 
 const props = defineProps({
   logs: { type: Array, default: () => [] },

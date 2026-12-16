@@ -2,8 +2,9 @@
   <div class="tab-content">
     <div class="form-row">
       <div class="form-group flex-2">
-        <label class="form-label">Host Server MySQL</label>
+        <label class="form-label" for="local-host">Host Server MySQL</label>
         <input
+          id="local-host"
           v-model="config.host"
           type="text"
           class="form-input"
@@ -12,8 +13,9 @@
         />
       </div>
       <div class="form-group flex-1">
-        <label class="form-label">Port TCP</label>
+        <label class="form-label" for="local-port">Port TCP</label>
         <input
+          id="local-port"
           v-model.number="config.port"
           type="number"
           class="form-input"
@@ -25,8 +27,9 @@
 
     <div class="form-row">
       <div class="form-group flex-1">
-        <label class="form-label">Username DB Lokal</label>
+        <label class="form-label" for="local-username">Username DB Lokal</label>
         <input
+          id="local-username"
           v-model="config.username"
           type="text"
           class="form-input"
@@ -35,8 +38,9 @@
         />
       </div>
       <div class="form-group flex-1">
-        <label class="form-label">Password DB Lokal</label>
+        <label class="form-label" for="local-password">Password DB Lokal</label>
         <input
+          id="local-password"
           v-model="config.password"
           type="password"
           class="form-input"
@@ -45,8 +49,9 @@
         />
       </div>
       <div class="form-group flex-1">
-        <label class="form-label">Database Target Lokal</label>
+        <label class="form-label" for="local-database">Database Target Lokal</label>
         <input
+          id="local-database"
           v-model="config.database"
           type="text"
           class="form-input"
@@ -58,8 +63,9 @@
 
     <div class="form-row docker-row">
       <div class="form-group flex-1">
-        <label class="docker-toggle-label">
+        <label class="docker-toggle-label" for="local-use-docker">
           <input
+            id="local-use-docker"
             v-model="config.use_docker"
             type="checkbox"
             class="docker-toggle-input"
@@ -72,8 +78,9 @@
         </p>
       </div>
       <div v-if="config.use_docker" class="form-group flex-1">
-        <label class="form-label">Nama / ID Kontainer Docker</label>
+        <label class="form-label" for="local-docker-container">Nama / ID Kontainer Docker</label>
         <input
+          id="local-docker-container"
           v-model="config.docker_container"
           type="text"
           class="form-input"

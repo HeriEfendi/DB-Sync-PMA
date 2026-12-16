@@ -8,6 +8,7 @@
 
       <div class="preset-controls">
         <button
+          type="button"
           class="btn btn-secondary btn-sm"
           title="Simpan perubahan ke preset yang dipilih"
           :disabled="!selectedPresetName"
@@ -26,22 +27,28 @@
       </div>
     </div>
 
-    <div class="tab-header">
+    <div class="tab-header" role="tablist" aria-label="Tab konfigurasi database">
       <button
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === 'remote'"
         data-tab="remote"
         class="tab-btn"
         :class="{ active: activeTab === 'remote' }"
         @click="activeTab = 'remote'"
       >
-        <span>1. Remote PMA</span>
+        <span>Remote PMA</span>
       </button>
       <button
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === 'local'"
         data-tab="local"
         class="tab-btn"
         :class="{ active: activeTab === 'local' }"
         @click="activeTab = 'local'"
       >
-        <span>2. MySQL Lokal</span>
+        <span>MySQL Lokal</span>
       </button>
     </div>
 

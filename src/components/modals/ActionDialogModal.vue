@@ -14,9 +14,10 @@
       tabindex="-1"
       @keydown.esc.prevent.stop="$emit('cancel')"
     >
-      <div v-if="dialog.mode === 'confirm'" class="confirm-dialog-icon" aria-hidden="true">!</div>
+      <div v-if="dialog.mode === 'confirm'" class="confirm-dialog-icon" aria-hidden="true">
+        <AlertTriangle :size="18" />
+      </div>
       <div class="confirm-dialog-copy">
-        <span class="eyebrow">{{ dialog.mode === 'input' ? 'INPUT' : 'KONFIRMASI' }}</span>
         <h2 id="action-dialog-title">{{ dialog.title }}</h2>
         <p v-if="dialog.mode === 'confirm'" id="action-dialog-message">{{ dialog.message }}</p>
         <input
@@ -24,6 +25,7 @@
           v-model="dialog.value"
           class="form-input action-dialog-input"
           type="text"
+          :aria-label="dialog.title"
           :placeholder="dialog.placeholder"
           autofocus
           @keydown.enter.prevent="$emit('confirm', dialog.value.trim() || null)"
@@ -48,6 +50,8 @@
 </template>
 
 <script setup>
+import { AlertTriangle } from 'lucide-vue-next';
+
 defineProps({
   dialog: {
     type: Object,

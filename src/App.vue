@@ -61,13 +61,19 @@
 
           <!-- Connection Configuration Modal -->
           <div v-show="showConnectionModal" class="connection-modal-backdrop" @click.self="showConnectionModal = false">
-            <section class="connection-modal" role="dialog" aria-modal="true" aria-labelledby="connection-modal-title" tabindex="-1">
+            <section
+              class="connection-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="connection-modal-title"
+              tabindex="-1"
+              @keydown.esc.prevent.stop="showConnectionModal = false"
+            >
               <header class="dialog-titlebar">
-                <div>
-                  <span class="eyebrow">PREFERENSI</span>
-                  <h2 id="connection-modal-title">Konfigurasi koneksi</h2>
-                </div>
-                <button class="window-control" type="button" aria-label="Tutup konfigurasi" @click="showConnectionModal = false">×</button>
+                <h2 id="connection-modal-title">Konfigurasi Koneksi</h2>
+                <button class="window-control" type="button" aria-label="Tutup konfigurasi" @click="showConnectionModal = false">
+                  <X :size="16" aria-hidden="true" />
+                </button>
               </header>
               <div class="connection-modal-content">
                 <ConnectionConfigSection
@@ -119,6 +125,7 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue';
 import { getVersion } from '@tauri-apps/api/app';
+import { X } from 'lucide-vue-next';
 import packageJson from '../package.json';
 
 import Navbar from './components/Navbar.vue';

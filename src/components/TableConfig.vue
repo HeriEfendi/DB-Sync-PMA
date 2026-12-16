@@ -9,15 +9,15 @@
       </div>
     </div>
     <div class="table-tools-bar">
-      <button class="btn btn-primary btn-sm" :disabled="fetchingTables" @click="$emit('fetch-tables')">
-        <span v-if="fetchingTables" class="spin-sm"></span>
+      <button type="button" class="btn btn-primary btn-sm" :disabled="fetchingTables" @click="$emit('fetch-tables')">
+        <span v-if="fetchingTables" class="spin-sm" aria-hidden="true"></span>
         <span>Ambil Tabel</span>
       </button>
       <div class="table-search-box">
-        <input v-model="tableSearchQuery" type="text" class="form-input form-input-sm" placeholder="Cari tabel..." />
+        <input v-model="tableSearchQuery" type="text" class="form-input form-input-sm" aria-label="Cari tabel" placeholder="Cari tabel..." />
       </div>
-      <button class="btn btn-ghost btn-xs" @click="selectAllTables">Centang Semua</button>
-      <button class="btn btn-ghost btn-xs" @click="deselectAllTables">Hapus Centang</button>
+      <button type="button" class="btn btn-ghost btn-xs" @click="selectAllTables">Centang Semua</button>
+      <button type="button" class="btn btn-ghost btn-xs" @click="deselectAllTables">Hapus Centang</button>
       <div class="selection-info-pill">
         <span>Terpilih: <strong>{{ selectedTables.length }}</strong> / {{ availableTables.length }}</span>
       </div>
@@ -51,10 +51,11 @@
             v-model="manualTableName"
             type="text"
             class="form-input form-input-sm"
+            aria-label="Nama tabel manual"
             placeholder="Nama tabel manual (misal: users)"
             @keyup.enter="addManualTable"
           />
-          <button class="btn btn-secondary btn-xs" @click="addManualTable">+ Tambah</button>
+          <button type="button" class="btn btn-secondary btn-xs" @click="addManualTable">+ Tambah</button>
         </div>
       </div>
 

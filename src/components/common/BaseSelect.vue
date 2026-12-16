@@ -10,7 +10,7 @@
       :aria-activedescendant="isOpen && activeIndex >= 0 ? `${listboxId}-opt-${activeIndex}` : undefined"
       :disabled="disabled"
       :class="[
-        'flex h-[var(--control-height)] w-full items-center justify-between gap-2 rounded-[5px] border border-[#2a2f39] bg-[#101217] px-2.5 text-[12px] text-[#edf0f7] outline-none transition-colors duration-150',
+        'base-select-trigger flex h-[var(--control-height)] w-full items-center justify-between gap-2 rounded-[5px] border border-[#2a2f39] bg-[#101217] px-2.5 text-[12px] text-[#edf0f7] outline-none transition-colors duration-150',
         'hover:border-[#3e4656] focus:border-[#7887ff] focus:ring-2 focus:ring-[var(--primary-light)]',
         'disabled:cursor-not-allowed disabled:opacity-50',
         triggerClass,
@@ -42,7 +42,7 @@
         role="listbox"
         :aria-label="ariaLabel"
         :style="menuStyle"
-        class="fixed z-[9999] overflow-y-auto rounded-[6px] border border-[#2e3545] bg-[#181c24] p-1 text-[12px] text-[#edf0f7] shadow-[0_10px_30px_rgba(0,0,0,0.55)]"
+        class="base-select-menu fixed z-[9999] overflow-y-auto rounded-[6px] border border-[#2e3545] bg-[#181c24] p-1 text-[12px] text-[#edf0f7] shadow-[0_10px_30px_rgba(0,0,0,0.55)]"
       >
         <li
           v-for="(opt, idx) in options"
@@ -52,20 +52,20 @@
           :aria-selected="isSelected(opt)"
           :aria-disabled="opt.disabled ? 'true' : undefined"
           :class="[
-            'flex items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 transition-colors duration-100',
+            'base-select-option flex items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 transition-colors duration-100',
             opt.disabled
               ? 'cursor-not-allowed text-[#64748b] opacity-50'
               : isSelected(opt)
-                ? 'cursor-pointer bg-[#2563eb]/20 font-medium text-[#93c5fd]'
+                ? 'is-selected cursor-pointer bg-[var(--primary-light)] font-medium text-[#c5cdff]'
                 : idx === activeIndex
-                  ? 'cursor-pointer bg-white/10 text-white'
+                  ? 'is-active cursor-pointer bg-white/10 text-white'
                   : 'cursor-pointer text-[#d1d5db] hover:bg-white/10 hover:text-white',
           ]"
           @mouseenter="!opt.disabled && (activeIndex = idx)"
           @mousedown.prevent="!opt.disabled && selectOption(opt)"
         >
           <span class="truncate">{{ opt.label }}</span>
-          <Check v-if="isSelected(opt)" :size="13" class="shrink-0 text-[#60a5fa]" />
+          <Check v-if="isSelected(opt)" :size="13" class="shrink-0 text-[#91a0ff]" />
         </li>
       </ul>
     </Teleport>

@@ -4,32 +4,28 @@
       <div class="main-action">
         <button
           v-if="!isSyncing"
+          type="button"
           class="btn btn-primary btn-sm"
           @click="$emit('start-sync')"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
-          <span class="btn-text">Mulai Sinkronisasi Data</span>
+          <RefreshCw :size="14" aria-hidden="true" />
+          <span class="btn-text">Mulai Sinkronisasi</span>
         </button>
 
         <button
           v-else
+          type="button"
           class="btn btn-danger btn-sm btn-stop"
-          title="Klik untuk menghentikan sinkronisasi saat ini. Data yang sudah masuk tetap tersimpan."
+          title="Hentikan sinkronisasi saat ini. Data yang sudah masuk tetap tersimpan."
           @click="$emit('stop-sync')"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
-          </svg>
+          <Square :size="13" fill="currentColor" aria-hidden="true" />
           <span class="btn-text">Hentikan Sinkronisasi</span>
         </button>
 
         <div class="auto-sync-box">
           <label class="auto-sync-label">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <Clock :size="14" aria-hidden="true" />
             <span>Otomatisasi:</span>
           </label>
           <BaseSelect
@@ -37,7 +33,7 @@
             :options="autoSyncOptions"
             direction="down"
             aria-label="Interval sinkronisasi otomatis"
-            trigger-class="min-w-[145px]"
+            trigger-class="min-w-[145px] !h-[calc(var(--control-height)-2px)] !border-0 !bg-transparent !pl-1.5 !pr-0.5"
             @update:model-value="$emit('update:autoSyncInterval', parseInt($event, 10))"
           />
         </div>
@@ -82,7 +78,7 @@
           />
         </div>
         <button class="btn btn-secondary btn-sm console-trigger" type="button" @click="$emit('open-console')">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          <Terminal :size="14" aria-hidden="true" />
           <span>Console Log</span>
           <span class="console-count">{{ logCount }}</span>
         </button>
@@ -118,6 +114,7 @@
 
 <script setup>
 import { toRef } from 'vue';
+import { Clock, RefreshCw, Square, Terminal } from 'lucide-vue-next';
 import { formatNumber } from '../utils/formatters.js';
 import { useElapsedTimer } from '../composables/useElapsedTimer.js';
 import SyncStatsGrid from './sync/SyncStatsGrid.vue';
