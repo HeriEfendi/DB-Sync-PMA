@@ -1,29 +1,32 @@
 <template>
   <aside
-    class="flex w-full shrink-0 flex-col border-t border-[#232936] bg-[#0b0f18] md:w-[290px] md:border-l md:border-t-0 lg:w-[310px]"
+    class="sync-sidebar flex w-full shrink-0 flex-col border-t border-[#232936] bg-[#0b0f18] md:w-[290px] md:border-l md:border-t-0 lg:w-[310px]"
     aria-label="Status sinkronisasi tabel"
   >
-    <div class="flex items-center justify-between border-b border-[#232936] px-3 py-2.5">
+    <div class="sync-sidebar-header flex items-center justify-between border-b border-[#232936] px-3 py-2.5">
       <div class="flex items-center gap-2">
-        <span class="text-[12px] font-semibold text-[#edf0f7]">Daftar Tabel</span>
+        <span class="sync-sidebar-title text-[12px] font-semibold text-[#edf0f7]">Daftar Tabel</span>
         <span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-[#cbd5e1]">
           {{ tables.length }}
         </span>
       </div>
       <div class="flex items-center gap-2 text-[10px] font-semibold">
-        <span v-if="counts.completed > 0" class="text-emerald-400" title="Selesai">
-          ✓ {{ counts.completed }}
+        <span v-if="counts.completed > 0" class="inline-flex items-center gap-1 text-emerald-400" title="Selesai">
+          <CheckCircle2 :size="11" aria-hidden="true" />
+          {{ counts.completed }}
         </span>
-        <span v-if="counts.processing > 0" class="text-sky-400" title="Sedang proses">
-          ⟳ {{ counts.processing }}
+        <span v-if="counts.processing > 0" class="inline-flex items-center gap-1 text-sky-400" title="Sedang proses">
+          <Loader2 :size="11" class="animate-spin" aria-hidden="true" />
+          {{ counts.processing }}
         </span>
-        <span v-if="counts.failed > 0" class="text-rose-400" title="Gagal">
-          ✕ {{ counts.failed }}
+        <span v-if="counts.failed > 0" class="inline-flex items-center gap-1 text-rose-400" title="Gagal">
+          <XCircle :size="11" aria-hidden="true" />
+          {{ counts.failed }}
         </span>
       </div>
     </div>
 
-    <div class="flex items-center gap-1 border-b border-[#232936] px-2.5 py-1.5">
+    <div class="sync-sidebar-tabs flex items-center gap-1 border-b border-[#232936] px-2.5 py-1.5">
       <button
         v-for="tab in filterTabs"
         :key="tab.key"
@@ -31,7 +34,7 @@
         :class="[
           'rounded px-2 py-0.5 text-[10px] font-medium transition-colors',
           statusFilter === tab.key
-            ? 'bg-[#2563eb]/25 text-[#93c5fd] ring-1 ring-[#3b82f6]/40'
+            ? 'bg-[var(--primary-light)] text-[#c5cdff] ring-1 ring-[#7887ff]/40'
             : 'text-[#94a3b8] hover:bg-white/5 hover:text-[#e2e8f0]',
         ]"
         @click="statusFilter = tab.key"
@@ -57,7 +60,7 @@
         :class="[
           'mb-1 flex w-full items-start gap-2 rounded-[5px] border px-2.5 py-1.5 text-left transition-colors',
           selectedTable === item.name
-            ? 'border-[#3b82f6]/50 bg-[#2563eb]/15'
+            ? 'border-[#7887ff]/50 bg-[var(--primary-light)]'
             : item.status === 'failed'
               ? 'border-rose-500/30 bg-rose-500/5 hover:bg-rose-500/10'
               : item.status === 'processing'

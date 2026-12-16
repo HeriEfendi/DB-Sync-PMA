@@ -1,16 +1,12 @@
 <template>
   <header data-ui="navbar" class="navbar">
     <div class="nav-brand">
-      <div class="logo-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-        </svg>
+      <div class="logo-icon" aria-hidden="true">
+        <Database :size="20" />
       </div>
       <div class="brand-text">
         <h1 class="brand-title">DB-Sync <span class="badge-tag">v{{ displayVersion }}</span></h1>
-        <p class="brand-subtitle">PMA Remote &rarr; Local MySQL Port</p>
+        <p class="brand-subtitle">PMA Remote &rarr; MySQL Lokal</p>
       </div>
     </div>
 
@@ -54,14 +50,27 @@
     <div class="profile-actions">
       <button class="btn btn-secondary btn-sm" type="button" @click="$emit('edit-config')">Edit Koneksi</button>
       <button class="btn btn-primary btn-sm" type="button" @click="$emit('create-profile')">Buat Profil</button>
+      <button
+        class="btn btn-secondary btn-sm w-[var(--control-height)] !px-0"
+        type="button"
+        :aria-label="themeAriaLabel"
+        :title="themeAriaLabel"
+        @click="cycleTheme"
+      >
+        <Moon v-if="themeMode === 'dark'" :size="16" aria-hidden="true" />
+        <Sun v-else-if="themeMode === 'light'" :size="16" aria-hidden="true" />
+        <Monitor v-else :size="16" aria-hidden="true" />
+      </button>
     </div>
   </header>
 </template>
 
 <script setup>
 import { computed } from 'vue';
+import { Database, Monitor, Moon, Sun } from 'lucide-vue-next';
 import packageJson from '../../package.json';
 import BaseSelect from './common/BaseSelect.vue';
+import { useTheme } from '../composables/useTheme.js';
 
 const props = defineProps({
   pmaStatus: {
@@ -87,6 +96,14 @@ const props = defineProps({
   remoteDatabase: { type: String, default: '' },
   localDatabase: { type: String, default: '' },
 });
+
+const { themeMode, cycleTheme } = useTheme();
+const themeLabel = computed(() => {
+  if (themeMode.value === 'dark') return 'Dark';
+  if (themeMode.value === 'light') return 'Light';
+  return 'System';
+});
+const themeAriaLabel = computed(() => `Tema: ${themeLabel.value} (klik untuk ganti)`);
 
 const displayVersion = computed(() => props.appVersion || packageJson.version);
 const presetSelectOptions = computed(() =>
