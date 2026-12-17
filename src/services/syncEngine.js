@@ -45,7 +45,7 @@ export class SyncEngine {
   async stopSync() {
     if (this.isSyncing) {
       this.shouldStop = true;
-      this.log('warning', '🛑 Sinyal pembatalan diterima. Menghentikan sinkronisasi...');
+      this.log('warning', 'Sinyal pembatalan diterima. Menghentikan sinkronisasi...');
       if (isTauriEnvironment()) {
         try {
           await safeInvoke('cancel_pma_export');
@@ -57,7 +57,7 @@ export class SyncEngine {
       if (!this._forceStopTimeout) {
         this._forceStopTimeout = setTimeout(() => {
           if (this.isSyncing) {
-            this.log('warning', '⚠️ Memaksa reset status sinkronisasi frontend.');
+            this.log('warning', 'Memaksa reset status sinkronisasi frontend.');
             this.isSyncing = false;
             this.cleanupListeners();
             this.onProgress({ status: 'idle' });
@@ -154,7 +154,7 @@ export class SyncEngine {
           if (this.shouldStop) {
             this.isSyncing = false;
             this.cleanupListeners();
-            this.log('warning', '🛑 Sinkronisasi telah dihentikan oleh pengguna.');
+            this.log('warning', 'Sinkronisasi telah dihentikan oleh pengguna.');
             return { success: false, cancelled: true, error: 'Dibatalkan oleh pengguna' };
           }
           const state = getTableState(this.serverHost, this.database, tableName);
@@ -172,7 +172,7 @@ export class SyncEngine {
         }
 
         if (Object.keys(cleanupWatermarks).length > 0) {
-          this.log('info', `🧹 Membersihkan data lokal yang melampaui server (${Object.keys(cleanupWatermarks).length} tabel)...`);
+          this.log('info', `Membersihkan data lokal yang melampaui server (${Object.keys(cleanupWatermarks).length} tabel)...`);
           try {
             await safeInvoke('batch_cleanup_incremental', {
               config: localConfig,
@@ -188,7 +188,7 @@ export class SyncEngine {
       if (this.shouldStop) {
         this.isSyncing = false;
         this.cleanupListeners();
-        this.log('warning', '🛑 Sinkronisasi telah dihentikan oleh pengguna.');
+        this.log('warning', 'Sinkronisasi telah dihentikan oleh pengguna.');
         return { success: false, cancelled: true, error: 'Dibatalkan oleh pengguna' };
       }
 
@@ -224,9 +224,9 @@ export class SyncEngine {
       const elapsed = Math.round(performance.now() - startTime);
       const elapsedText = formatDurationText(elapsed);
       if (syncMode === 'structure_only') {
-        this.log('success', `🎉 Struktur ${tableNames.length} tabel selesai dibuat di MySQL lokal! (Waktu: ${elapsedText})`);
+        this.log('success', `Struktur ${tableNames.length} tabel selesai dibuat di MySQL lokal! (Waktu: ${elapsedText})`);
       } else {
-        this.log('success', `🎉 Sinkronisasi Selesai! (Waktu: ${elapsedText})`);
+        this.log('success', `Sinkronisasi Selesai! (Waktu: ${elapsedText})`);
       }
 
       this.isSyncing = false;
@@ -244,7 +244,7 @@ export class SyncEngine {
       this.cleanupListeners();
       const errMsg = err?.message || String(err);
       if (this.shouldStop) {
-        this.log('warning', '🛑 Sinkronisasi telah dihentikan oleh pengguna.');
+        this.log('warning', 'Sinkronisasi telah dihentikan oleh pengguna.');
         return { success: false, cancelled: true, error: 'Dibatalkan oleh pengguna' };
       }
       this.log('error', `Gagal sinkronisasi Direct GZIP Stream: ${errMsg}`);

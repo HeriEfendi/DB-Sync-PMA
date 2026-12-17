@@ -160,7 +160,7 @@ export function useTableSync({
 
         addLog({
           type: 'success',
-          message: `✅ Berhasil mengekstrak ${tables.length} tabel dari PMA: ${tables.slice(0, 10).join(', ')}${tables.length > 10 ? ` ... +${tables.length - 10} lainnya` : ''}`,
+          message: `Berhasil mengekstrak ${tables.length} tabel dari PMA: ${tables.slice(0, 10).join(', ')}${tables.length > 10 ? ` ... +${tables.length - 10} lainnya` : ''}`,
         });
 
         // Reconcile with local MySQL database if Tauri is active
@@ -196,7 +196,7 @@ export function useTableSync({
               if (droppedTables.length > 0) {
                 addLog({
                   type: 'warning',
-                  message: `🗑️ Menghapus ${droppedTables.length} tabel di MySQL lokal yang sudah tidak ada di PMA: ${droppedTables.join(', ')}...`,
+                  message: `Menghapus ${droppedTables.length} tabel di MySQL lokal yang sudah tidak ada di PMA: ${droppedTables.join(', ')}...`,
                 });
 
                 await safeInvoke('drop_local_tables', {
@@ -218,14 +218,14 @@ export function useTableSync({
 
                 addLog({
                   type: 'success',
-                  message: `✅ Selesai menghapus ${droppedTables.length} tabel usang dari MySQL lokal.`,
+                  message: `Selesai menghapus ${droppedTables.length} tabel usang dari MySQL lokal.`,
                 });
               }
 
               if (newTables.length > 0) {
                 addLog({
                   type: 'info',
-                  message: `📥 Ditemukan ${newTables.length} tabel baru di PMA: ${newTables.join(', ')}. Membuat struktur tabel di MySQL lokal...`,
+                  message: `Ditemukan ${newTables.length} tabel baru di PMA: ${newTables.join(', ')}. Membuat struktur tabel di MySQL lokal...`,
                 });
 
                 const syncEngine = new SyncEngine(pmaConfig.value, localConfig.value, {
@@ -242,14 +242,14 @@ export function useTableSync({
 
                 addLog({
                   type: 'success',
-                  message: `✅ Selesai membuat struktur ${newTables.length} tabel baru di MySQL lokal.`,
+                  message: `Selesai membuat struktur ${newTables.length} tabel baru di MySQL lokal.`,
                 });
               }
 
               if (droppedTables.length === 0 && newTables.length === 0) {
                 addLog({
                   type: 'info',
-                  message: `✨ Semua ${tables.length} tabel di PMA dan MySQL lokal sudah sinkron dan selaras.`,
+                  message: `Semua ${tables.length} tabel di PMA dan MySQL lokal sudah sinkron dan selaras.`,
                 });
               }
 

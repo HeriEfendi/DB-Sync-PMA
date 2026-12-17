@@ -66,6 +66,12 @@
         :class="`log-${log.type === 'warn' ? 'warning' : log.type}`"
       >
         <span class="log-time">[{{ log.timestamp }}]</span>
+        <component
+          :is="getLogIcon(log.type)"
+          class="log-status-icon"
+          :size="13"
+          aria-hidden="true"
+        />
         <span class="log-level-badge">{{ (log.type === 'warn' ? 'WARNING' : log.type).toUpperCase() }}</span>
         <span class="log-msg">{{ log.message }}</span>
       </div>
@@ -78,7 +84,7 @@
 
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue';
-import { Copy, Terminal, Trash2, X } from 'lucide-vue-next';
+import { CircleCheck, CircleX, Copy, Info, Terminal, Trash2, TriangleAlert, X } from 'lucide-vue-next';
 
 const props = defineProps({
   logs: { type: Array, default: () => [] },
@@ -92,6 +98,14 @@ const currentFilter = ref('all');
 const searchQuery = ref('');
 
 const MAX_DISPLAY_LOGS = 500;
+const LOG_ICONS = {
+  info: Info,
+  success: CircleCheck,
+  warning: TriangleAlert,
+  error: CircleX,
+};
+
+const getLogIcon = (type) => LOG_ICONS[type === 'warn' ? 'warning' : type] || Info;
 
 const filteredLogs = computed(() => {
   if (!props.logs || props.logs.length === 0) return [];

@@ -1285,6 +1285,12 @@
   -webkit-user-select: text !important;
 }
 
+[data-ui="logs"] .log-status-icon { flex: 0 0 auto; margin-top: 1px; }
+[data-ui="logs"] .log-info .log-status-icon { color: #818cf8; }
+[data-ui="logs"] .log-success .log-status-icon { color: #34d399; }
+[data-ui="logs"] .log-warning .log-status-icon { color: #fbbf24; }
+[data-ui="logs"] .log-error .log-status-icon { color: #f87171; }
+
 [data-ui="logs"] .log-msg, [data-ui="logs"].log-msg {
   user-select: text !important;
   -webkit-user-select: text !important;
