@@ -1,6 +1,6 @@
 # Maintainer: Heri Efendi <heriefendi@gmail.com>
 pkgname=db-sync-pma
-pkgver=0.27.0
+pkgver=0.27.1
 pkgrel=1
 pkgdesc="DB Sync Engine PMA (PMA to Local MySQL)"
 arch=('x86_64')
