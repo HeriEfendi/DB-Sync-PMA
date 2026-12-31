@@ -501,12 +501,41 @@
   color: #334155;
 }
 
+:root[data-theme="light"] .sync-sidebar .text-\[\#cbd5e1\] {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .sync-sidebar .text-\[\#e2e8f0\] {
+  color: #1e293b;
+}
+
 :root[data-theme="light"] .sync-sidebar .text-sky-200 {
   color: #075985;
 }
 
 :root[data-theme="light"] .sync-sidebar .text-rose-200 {
   color: #9f1239;
+}
+
+:root[data-theme="light"] .sync-sidebar .text-emerald-300,
+:root[data-theme="light"] .sync-sidebar .text-emerald-400 {
+  color: #047857;
+}
+
+:root[data-theme="light"] .sync-sidebar .text-sky-300,
+:root[data-theme="light"] .sync-sidebar .text-sky-400 {
+  color: #0369a1;
+}
+
+:root[data-theme="light"] .sync-sidebar .text-rose-300,
+:root[data-theme="light"] .sync-sidebar .text-rose-300\/90,
+:root[data-theme="light"] .sync-sidebar .text-rose-400 {
+  color: #be123c;
+}
+
+:root[data-theme="light"] .sync-sidebar .text-amber-300,
+:root[data-theme="light"] .sync-sidebar .text-amber-400 {
+  color: #b45309;
 }
 
 :root[data-theme="light"] .text-emerald { color: #047857; }

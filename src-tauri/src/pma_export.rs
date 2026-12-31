@@ -2424,7 +2424,7 @@ async fn fetch_table_export_stream(
                     app,
                     "warn",
                     format!(
-                        "⏱️ [Tabel '{}'] Unduhan langsung TIMEOUT (> 1 menit): Server remote overload atau tabel sangat besar. Beralih otomatis ke MODE CICILAN (100.000 row per chunk) agar SELURUH data tetap terambil lengkap...",
+                        "[Tabel '{}'] Unduhan langsung TIMEOUT (> 1 menit): Server remote overload atau tabel sangat besar. Beralih otomatis ke MODE CICILAN (100.000 row per chunk) agar SELURUH data tetap terambil lengkap...",
                         table_name
                     ),
                 );
@@ -2766,7 +2766,7 @@ async fn fetch_table_export_stream(
                             app,
                             "warn",
                             format!(
-                                "⏱️ [Tabel '{}'] {} TIMEOUT (> 1 menit). Langsung mengecilkan ukuran chunk ke {} row...",
+                                "[Tabel '{}'] {} TIMEOUT (> 1 menit). Langsung mengecilkan ukuran chunk ke {} row...",
                                 table_name, chunk_label, format_number(chunk_size)
                             ),
                         );
@@ -2776,7 +2776,7 @@ async fn fetch_table_export_stream(
                             app,
                             "warn",
                             format!(
-                                "⏱️ [Tabel '{}'] {} TIMEOUT pada ukuran minimal {} row (percobaan {}/3). Mencoba kembali...",
+                                "[Tabel '{}'] {} TIMEOUT pada ukuran minimal {} row (percobaan {}/3). Mencoba kembali...",
                                 table_name, chunk_label, format_number(chunk_size), retry_idx
                             ),
                         );
@@ -2962,7 +2962,7 @@ async fn fetch_table_export_stream(
                 app,
                 "warn",
                 format!(
-                    "⚠️ [Tabel '{}'] Server remote PMA selalu timeout bahkan pada ukuran minimal 25.000 row setelah 3x percobaan. Melewati tabel ini...",
+                    "[Tabel '{}'] Server remote PMA selalu timeout bahkan pada ukuran minimal 25.000 row setelah 3x percobaan. Melewati tabel ini...",
                     table_name
                 ),
             );
@@ -3994,7 +3994,7 @@ async fn import_table_to_local_with_fallback(
                     app,
                     "warn",
                     format!(
-                        "[Tabel '{}'] ⚠️ Terdeteksi ketidakcocokan skema tabel lokal dan server ({}). Melakukan auto-fallback ke FRESH SYNC untuk menyelaraskan skema dan data...",
+                        "[Tabel '{}'] Terdeteksi ketidakcocokan skema tabel lokal dan server ({}). Melakukan auto-fallback ke FRESH SYNC untuk menyelaraskan skema dan data...",
                         table_name, short_err
                     ),
                 );
@@ -4037,7 +4037,7 @@ async fn import_table_to_local_with_fallback(
                                     app,
                                     "success",
                                     format!(
-                                        "[Tabel '{}'] ✅ Auto-fallback Fresh Sync berhasil! Skema tabel telah diselaraskan dengan server dan ~{} row disinkronkan.",
+                                        "[Tabel '{}'] Auto-fallback Fresh Sync berhasil! Skema tabel telah diselaraskan dengan server dan ~{} row disinkronkan.",
                                         table_name, format_number(fresh_rows)
                                     ),
                                 );
@@ -4244,7 +4244,7 @@ pub async fn export_pma_database(
     emit_log(
         &app,
         "info",
-        "🚀 Memulai Sinkronisasi via Direct SQL/GZIP Stream (export.php)...",
+        "Memulai Sinkronisasi via Direct SQL/GZIP Stream (export.php)...",
     );
 
     ensure_local_database_exists(&local_config, &app).await;
@@ -4311,7 +4311,7 @@ pub async fn export_pma_database(
         &app,
         "info",
         format!(
-            "🚀 Memulai sinkronisasi pipeline {} tabel (terdeteksi {} CPU cores, {} remote download workers, {} local import workers, buffer antrean: {} tabel)...",
+            "Memulai sinkronisasi pipeline {} tabel (terdeteksi {} CPU cores, {} remote download workers, {} local import workers, buffer antrean: {} tabel)...",
             total_tables, cpu_cores, download_concurrency, concurrency, buffer_capacity
         ),
     );
@@ -4396,7 +4396,7 @@ pub async fn export_pma_database(
                             &app_p,
                             "warn",
                             format!(
-                                "⚠️ [Tabel '{}'] Gagal mengunduh export: {}. Melanjutkan ke tabel berikutnya...",
+                                "[Tabel '{}'] Gagal mengunduh export: {}. Melanjutkan ke tabel berikutnya...",
                                 table_name, e
                             ),
                         );
@@ -4584,7 +4584,7 @@ pub async fn export_pma_database(
     if is_user_cancelled() || is_aborted() {
         kill_all_child_processes();
         emit_progress(&app, completed_tables.load(Ordering::SeqCst), total_tables, "", 0, total_rows.load(Ordering::SeqCst), "cancelled");
-        emit_log(&app, "warn", "🛑 Sinkronisasi telah dihentikan oleh pengguna.");
+        emit_log(&app, "warn", "Sinkronisasi telah dihentikan oleh pengguna.");
         return Err("Sinkronisasi dibatalkan oleh pengguna.".to_string());
     }
 
@@ -4628,7 +4628,7 @@ pub async fn export_pma_database(
 
     if is_user_cancelled() {
         emit_progress(&app, completed_tables.load(Ordering::SeqCst), total_tables, "", 0, total_rows.load(Ordering::SeqCst), "cancelled");
-        emit_log(&app, "warn", "🛑 Sinkronisasi telah dihentikan oleh pengguna.");
+        emit_log(&app, "warn", "Sinkronisasi telah dihentikan oleh pengguna.");
         return Err("Sinkronisasi dibatalkan oleh pengguna.".to_string());
     }
 
@@ -4654,7 +4654,7 @@ pub async fn export_pma_database(
         &app,
         "success",
         format!(
-            "🎉 Direct SQL/GZIP Stream Sync Berhasil! {} tabel telah disinkronkan dengan {} worker paralel (Pipeline Pre-fetch Buffer).",
+            "Direct SQL/GZIP Stream Sync Berhasil! {} tabel telah disinkronkan dengan {} worker paralel (Pipeline Pre-fetch Buffer).",
             total_tables, concurrency
         ),
     );

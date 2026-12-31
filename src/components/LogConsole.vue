@@ -73,7 +73,7 @@
           aria-hidden="true"
         />
         <span class="log-level-badge">{{ (log.type === 'warn' ? 'WARNING' : log.type).toUpperCase() }}</span>
-        <span class="log-msg">{{ log.message }}</span>
+        <span class="log-msg">{{ cleanLogMessage(log.message) }}</span>
       </div>
 
       <!-- Bottom spacer to prevent text clipping against bottom edge -->
@@ -106,6 +106,8 @@ const LOG_ICONS = {
 };
 
 const getLogIcon = (type) => LOG_ICONS[type === 'warn' ? 'warning' : type] || Info;
+const cleanLogMessage = (message) =>
+  message.replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0E\uFE0F\u200D\u20E3]/gu, '');
 
 const filteredLogs = computed(() => {
   if (!props.logs || props.logs.length === 0) return [];
@@ -149,7 +151,7 @@ const filteredLogs = computed(() => {
         (log.message && log.message.includes(`'${tblFilter}'`));
       if (!matchesTable) continue;
     }
-    if (query && !log.message.toLowerCase().includes(query)) continue;
+    if (query && !cleanLogMessage(log.message).toLowerCase().includes(query)) continue;
     result.push(log);
   }
   return result;
@@ -167,7 +169,7 @@ watch(
 );
 
 const copyLogs = () => {
-  const text = props.logs.map((l) => `[${l.timestamp}] [${l.type.toUpperCase()}] ${l.message}`).join('\n');
+  const text = props.logs.map((l) => `[${l.timestamp}] [${l.type.toUpperCase()}] ${cleanLogMessage(l.message)}`).join('\n');
   navigator.clipboard.writeText(text);
   alert('Seluruh log berhasil disalin ke clipboard!');
 };

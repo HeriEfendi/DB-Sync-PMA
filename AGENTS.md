@@ -90,6 +90,10 @@ Jika bekerja di sisi *backend* atau logika sistem:
 
 ## 6. Cara Kerja & Respons Agent (Workflow)
 
+### Gaya Komunikasi
+
+- Jangan gunakan emoji dalam komunikasi, kode, atau dokumentasi proyek. Pengecualian: file `README` boleh menggunakan emoji.
+
 ### Prinsip Perilaku Kerja
 
 1. **Think Before Acting:** Jangan menebak. Jika instruksi ambigu, ajukan pertanyaan klarifikasi singkat sebelum bertindak.

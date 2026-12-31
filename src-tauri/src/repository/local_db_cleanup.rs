@@ -111,7 +111,7 @@ pub async fn execute_batch_cleanup(
         &app,
         "info",
         format!(
-            "🧹 Memulai pembersihan data lokal ({} tabel, paralel={})",
+            "Memulai pembersihan data lokal ({} tabel, paralel={})",
             watermarks.len(),
             effective_concurrency
         ),
@@ -194,7 +194,7 @@ pub async fn execute_batch_cleanup(
                     emit_cleanup_log(
                         &app_handle,
                         "error",
-                        format!("❌ [Cleanup '{}'] Gagal: {}", table_name, e),
+                        format!("[Cleanup '{}'] Gagal: {}", table_name, e),
                     );
                     0
                 }
@@ -203,9 +203,9 @@ pub async fn execute_batch_cleanup(
             if total_deleted > 0 {
                 emit_cleanup_log(
                     &app_handle,
-                    "warning",
+                    "success",
                     format!(
-                        "✅ [Cleanup '{}'] Selesai: {} row dihapus untuk sinkron dengan server",
+                        "[Cleanup '{}'] Selesai: {} row dihapus untuk sinkron dengan server",
                         table_name,
                         format_number_u64(total_deleted)
                     ),
@@ -236,7 +236,7 @@ pub async fn execute_batch_cleanup(
     emit_cleanup_log(
         &app_arc,
         "success",
-        format!("🧹 Batch cleanup selesai: {} row dihapus dari {} tabel", format_number_u64(total_all), result_map.len()),
+        format!("Batch cleanup selesai: {} row dihapus dari {} tabel", format_number_u64(total_all), result_map.len()),
     );
 
     pool.close().await;
