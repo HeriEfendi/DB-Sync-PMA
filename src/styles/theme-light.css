@@ -11,11 +11,11 @@
   --border-color: #d6dce5;
   --border-color-hover: #b6c2d1;
   --border-strong: #8594a8;
-  --primary: #272a43;
-  --primary-hover: #343959;
+  --primary: #4f5fc4;
+  --primary-hover: #414fae;
   --on-primary: #ffffff;
-  --primary-light: rgba(39, 42, 67, 0.10);
-  --primary-ring: rgba(39, 42, 67, 0.28);
+  --primary-light: rgba(79, 95, 196, 0.10);
+  --primary-ring: rgba(79, 95, 196, 0.24);
   --accent-cyan: #0284c7;
   --accent-emerald: #047857;
   --accent-amber: #b45309;
@@ -26,6 +26,48 @@
   --text-muted: #4b5b73;
   --text-dim: #68778e;
   --shadow-glow: none;
+}
+
+/* Keep the light workspace calm and layered without stark panel boundaries. */
+:root[data-theme="light"] .dashboard-body {
+  background: #f1f4f8;
+}
+
+:root[data-theme="light"] .workflow-grid > [data-ui="tables"] {
+  background: #f5f7fa;
+}
+
+:root[data-theme="light"] .workflow-grid > [data-ui="sync"] {
+  background: #ffffff;
+  box-shadow: -8px 0 24px rgba(31, 41, 55, 0.035);
+}
+
+:root[data-theme="light"] [data-ui="tables"] .table-select-container {
+  background: #ffffff;
+  border-color: #dce2ea;
+  padding: 8px;
+}
+
+:root[data-theme="light"] [data-ui="tables"] .table-checkbox-card {
+  min-height: 34px;
+  background: #ffffff;
+  border-color: #e1e6ed;
+}
+
+:root[data-theme="light"] [data-ui="tables"] .table-checkbox-card.selected {
+  background: #f0f3ff;
+  border-color: #aeb8ed;
+}
+
+:root[data-theme="light"] [data-ui="sync"] .sync-options-card {
+  border-color: #e1e6ed;
+  border-radius: 12px;
+  padding: 13px;
+}
+
+:root[data-theme="light"] [data-ui="sync"] .stat-card {
+  border-color: #e1e6ed;
+  border-radius: 10px;
 }
 
 :root[data-theme="light"] ::selection {
@@ -42,9 +84,9 @@
 
 :root[data-theme="light"] [data-ui="navbar"] .logo-icon,
 :root[data-theme="light"] [data-ui="navbar"].logo-icon {
-  background-color: #272a43;
-  border-color: #353a5e;
-  color: #aab0ff;
+  background-color: #4f5fc4;
+  border-color: #596bd0;
+  color: #eef1ff;
 }
 
 :root[data-theme="light"] [data-ui="navbar"] .badge-tag {
@@ -231,14 +273,14 @@
 }
 
 :root[data-theme="light"] [data-ui="sync"] .console-trigger {
-  background-color: #0f172a;
-  border-color: #0f172a;
+  background-color: #4f5fc4;
+  border-color: #4f5fc4;
   color: #ffffff;
 }
 
 :root[data-theme="light"] [data-ui="sync"] .console-trigger:hover {
-  background-color: #1e293b;
-  border-color: #1e293b;
+  background-color: #414fae;
+  border-color: #414fae;
 }
 
 :root[data-theme="light"] [data-ui="sync"] .console-trigger .console-count {

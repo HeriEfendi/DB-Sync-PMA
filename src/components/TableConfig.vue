@@ -3,31 +3,31 @@
     <div class="card-header">
       <div class="title-wrap">
         <div class="title-row">
-          <h3>Daftar Tabel</h3>
+          <h3>Tables</h3>
         </div>
-        <p class="subtitle">Pilih tabel yang akan disinkronkan dan simpan template centangan untuk reuse.</p>
+        <p class="subtitle">Choose tables to sync and save selections as reusable templates.</p>
       </div>
     </div>
     <div class="table-tools-bar">
       <button type="button" class="btn btn-primary btn-sm" :disabled="fetchingTables" @click="$emit('fetch-tables')">
         <span v-if="fetchingTables" class="spin-sm" aria-hidden="true"></span>
-        <span>Ambil Tabel</span>
+        <span>Load Tables</span>
       </button>
       <div class="table-search-box">
         <input v-model="tableSearchQuery" type="text" class="form-input form-input-sm" aria-label="Cari tabel" placeholder="Cari tabel..." />
       </div>
-      <button type="button" class="btn btn-ghost btn-xs" @click="selectAllTables">Centang Semua</button>
-      <button type="button" class="btn btn-ghost btn-xs" @click="deselectAllTables">Hapus Centang</button>
+      <button type="button" class="btn btn-ghost btn-xs" @click="selectAllTables">Select All</button>
+      <button type="button" class="btn btn-ghost btn-xs" @click="deselectAllTables">Clear All</button>
       <div class="selection-info-pill">
-        <span>Terpilih: <strong>{{ selectedTables.length }}</strong> / {{ availableTables.length }}</span>
+        <span>Selected: <strong>{{ selectedTables.length }}</strong> / {{ availableTables.length }}</span>
       </div>
       <div class="tools-divider"></div>
       <BaseSelect
         :model-value="selectedTemplateName"
         :options="templateSelectOptions"
         direction="down"
-        placeholder="-- Template Tabel --"
-        aria-label="Pilih template tabel"
+        placeholder="-- Table Template --"
+        aria-label="Select table template"
         trigger-class="min-w-[140px] max-w-[180px]"
         @update:model-value="selectedTemplateName = $event; loadTableTemplate()"
       />
@@ -36,26 +36,26 @@
         model-value=""
         :options="templateActionOptions"
         direction="down"
-        placeholder="Kelola Template Tabel"
+        placeholder="Template"
         aria-label="Kelola template tabel"
-        trigger-class="min-w-[155px] max-w-[180px]"
+        trigger-class="min-w-[100px] max-w-[120px]"
         @update:model-value="handleTableTemplateAction($event)"
       />
     </div>
 
     <div class="table-select-container">
       <div v-if="availableTables.length === 0" class="empty-tables-hint">
-        <span>Belum ada daftar tabel. Klik <strong>"Ambil Tabel"</strong> untuk mendeteksi tabel dari database remote, atau ketik nama tabel secara manual.</span>
+        <span>No tables loaded. Click <strong>"Load Tables"</strong> to detect tables from the remote database, or enter a table name manually.</span>
         <div class="manual-table-input">
           <input
             v-model="manualTableName"
             type="text"
             class="form-input form-input-sm"
             aria-label="Nama tabel manual"
-            placeholder="Nama tabel manual (misal: users)"
+            placeholder="Table name (e.g. users)"
             @keyup.enter="addManualTable"
           />
-          <button type="button" class="btn btn-secondary btn-xs" @click="addManualTable">+ Tambah</button>
+          <button type="button" class="btn btn-secondary btn-xs" @click="addManualTable">+ Add</button>
         </div>
       </div>
 
@@ -146,13 +146,13 @@ const {
 });
 
 const templateSelectOptions = computed(() => [
-  { value: '', label: '-- Template Tabel --' },
+  { value: '', label: '-- Table Template --' },
   ...Object.keys(tableTemplates.value || {}).map((key) => ({ value: key, label: key })),
 ]);
 
 const templateActionOptions = computed(() => [
   { value: 'update', label: 'Update', disabled: !selectedTemplateName.value },
-  { value: 'create', label: 'Tambah' },
+  { value: 'create', label: 'Create' },
   { value: 'delete', label: 'Delete', disabled: !selectedTemplateName.value },
 ]);
 
@@ -211,18 +211,20 @@ const selectAllTables = () => {
   const addedCount = current.size - previousCount;
   props.notifyToast({
     type: addedCount ? 'success' : 'info',
-    title: addedCount ? 'Tabel dipilih' : 'Pilihan sudah lengkap',
-    message: addedCount ? `${addedCount} tabel ditambahkan ke pilihan.` : 'Semua tabel yang tampil sudah dipilih.',
+    title: addedCount ? 'Tables selected' : 'Selection is up to date',
+    message: addedCount ? `${addedCount} tables added to the selection.` : 'All visible tables are already selected.',
   });
 };
 
 const deselectAllTables = () => {
-  const filtered = new Set(filteredTables.value);
-  emit('update:selectedTables', props.selectedTables.filter((t) => !filtered.has(t)));
+  const removedCount = props.selectedTables.length;
+  emit('update:selectedTables', []);
   props.notifyToast({
     type: 'info',
-    title: 'Pilihan tabel dibersihkan',
-    message: 'Tabel yang tampil pada daftar sudah tidak dipilih.',
+    title: 'Table selection cleared',
+    message: removedCount
+      ? `${removedCount} tables removed from the selection.`
+      : 'No tables are currently selected.',
   });
 };
 
@@ -246,10 +248,10 @@ const addManualTable = () => {
   manualTableName.value = '';
   props.notifyToast({
     type: alreadyExists ? 'info' : 'success',
-    title: alreadyExists ? 'Tabel sudah tersedia' : 'Tabel ditambahkan',
+    title: alreadyExists ? 'Table already available' : 'Table added',
     message: alreadyExists
-      ? `Tabel ${tName} sudah ada dan dipilih untuk sinkronisasi.`
-      : `Tabel ${tName} ditambahkan ke daftar pilihan.`,
+      ? `Table ${tName} is already available and selected for sync.`
+      : `Table ${tName} was added to the selection.`,
   });
 };
 </script>

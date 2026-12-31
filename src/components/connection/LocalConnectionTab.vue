@@ -74,7 +74,7 @@
         <span class="docker-toggle-title">Gunakan Docker Container (docker exec)</span>
       </label>
       <p class="docker-help">
-        Aktifkan jika MySQL berjalan di Docker dan OS host tidak memiliki client CLI <code>mysql</code>.
+        Enable this if MySQL runs in Docker and the host OS does not have the <code>mysql</code> CLI client.
       </p>
       <div v-if="config.use_docker" class="form-group pt-1">
         <label class="form-label" for="local-docker-container">Nama / ID Kontainer Docker</label>
@@ -83,7 +83,7 @@
           v-model="config.docker_container"
           type="text"
           class="form-input font-mono"
-          placeholder="misal: my-mysql atau mysql-server"
+          placeholder="e.g. my-mysql or mysql-server"
           @change="$emit('update:config', config)"
         />
       </div>

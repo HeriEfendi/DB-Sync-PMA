@@ -9,18 +9,18 @@
           @click="$emit('start-sync')"
         >
           <RefreshCw :size="14" aria-hidden="true" />
-          <span class="btn-text">Mulai Sinkronisasi</span>
+          <span class="btn-text">Start Sync</span>
         </button>
 
         <button
           v-else
           type="button"
           class="btn btn-danger btn-sm btn-stop"
-          title="Hentikan sinkronisasi saat ini. Data yang sudah masuk tetap tersimpan."
+          title="Stop the current sync. Data already written will be kept."
           @click="$emit('stop-sync')"
         >
           <Square :size="13" fill="currentColor" aria-hidden="true" />
-          <span class="btn-text">Hentikan Sinkronisasi</span>
+          <span class="btn-text">Stop Sync</span>
         </button>
 
         <div class="auto-sync-box">
@@ -57,7 +57,7 @@
       <div class="options-row">
         <div class="option-inline">
           <span class="option-title">Mode:</span>
-          <label class="radio-label-inline" title="Server sumber data utama. Menghapus data lokal di atas Last ID, lalu mengambil ID baru dan data updated_at terbaru dari server.">
+          <label class="radio-label-inline" title="Use the source server as the source of truth. Removes local data above the last ID, then fetches new IDs and the latest updated_at data.">
             <input type="radio" name="syncMode" value="incremental" :checked="syncMode === 'incremental'" @change="$emit('update:sync-mode', 'incremental')" />
             <span>Sync Server (New &amp; Update)</span>
           </label>

@@ -2,7 +2,7 @@
   <div data-ui="connection" class="connection-settings">
     <aside class="connection-settings-nav" role="tablist" aria-label="Kategori konfigurasi database">
       <div class="connection-nav-group">
-        <span class="eyebrow px-2.5 pb-1">Koneksi</span>
+        <span class="eyebrow px-2.5 pb-1">Connections</span>
         <button
           type="button"
           role="tab"
@@ -30,9 +30,9 @@
       </div>
 
       <div class="connection-preset-meta">
-        <span class="eyebrow">Profil Aktif</span>
+        <span class="eyebrow">Active Profile</span>
         <strong class="truncate text-[12px] font-semibold text-ink">
-          {{ selectedPresetName || 'Belum dipilih' }}
+          {{ selectedPresetName || 'Not selected' }}
         </strong>
       </div>
     </aside>
@@ -40,12 +40,12 @@
     <div class="connection-settings-body">
       <div class="connection-settings-content">
         <div class="connection-section-head">
-          <h3>{{ activeTab === 'remote' ? 'Koneksi Remote PMA' : 'Koneksi MySQL Lokal' }}</h3>
+          <h3>{{ activeTab === 'remote' ? 'Remote PMA Connection' : 'Local MySQL Connection' }}</h3>
           <p class="subtitle">
             {{
               activeTab === 'remote'
-                ? 'Atur URL phpMyAdmin, kredensial login, dan database sumber.'
-                : 'Atur host, port, kredensial, dan target database lokal.'
+                ? 'Configure the phpMyAdmin URL, login credentials, and source database.'
+                : 'Configure the host, port, credentials, and local target database.'
             }}
           </p>
         </div>
@@ -71,7 +71,7 @@
           @click="deletePreset"
         >
           <Trash2 :size="13" aria-hidden="true" />
-          <span>Hapus Profil</span>
+          <span>Delete Profile</span>
         </button>
 
         <button

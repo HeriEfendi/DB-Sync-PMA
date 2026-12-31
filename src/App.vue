@@ -8,19 +8,13 @@
     <div class="desktop-frame">
       <section class="desktop-content">
         <Navbar
-          :pma-status="pmaStatus"
-          :local-status="localStatus"
           :is-syncing="isSyncing"
           :app-version="appVersion"
-          :testing-pma="testingPma"
-          :testing-local="testingLocal"
           :selected-preset="currentPresetName"
           :preset-options="connectionConfigRef?.presets"
           :remote-database="pmaConfig.database"
           :local-database="localConfig.database"
           @trigger-sync="handleStartSync"
-          @test-pma="testPmaConnection"
-          @test-local="testLocalConnection"
           @select-preset="connectionConfigRef?.selectPreset($event)"
           @edit-config="showConnectionModal = true"
           @create-profile="connectionConfigRef?.createPreset()"
@@ -77,7 +71,7 @@
               @keydown.esc.prevent.stop="showConnectionModal = false"
             >
               <header class="dialog-titlebar">
-                <h2 id="connection-modal-title">Konfigurasi Koneksi</h2>
+                <h2 id="connection-modal-title">Connection Settings</h2>
                 <button class="window-control" type="button" aria-label="Tutup konfigurasi" @click="showConnectionModal = false">
                   <X :size="16" aria-hidden="true" />
                 </button>
@@ -272,7 +266,7 @@ onMounted(async () => {
 
   addLog({
     type: 'info',
-    message: 'DB-Sync Desktop Client siap. Pilih tabel dan mode sinkronisasi, lalu tekan "Mulai Sinkronisasi Data".',
+    message: 'DB-Sync Desktop Client is ready. Select tables and a sync mode, then click "Start Sync".',
   });
 });
 </script>

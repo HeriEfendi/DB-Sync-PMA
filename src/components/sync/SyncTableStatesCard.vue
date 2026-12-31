@@ -10,7 +10,7 @@
       >
         <span class="states-title-wrap">
           <Clock :size="14" aria-hidden="true" />
-          <span class="states-title">State &amp; ID Sync Terakhir per Tabel</span>
+          <span class="states-title">Last Sync State &amp; ID per Table</span>
           <span class="state-count">{{ syncTableStates.length }}</span>
         </span>
         <ChevronDown class="toggle-chevron" :class="{ open: showSyncStates }" :size="16" aria-hidden="true" />
@@ -31,9 +31,9 @@
         <thead>
           <tr>
             <th>Server / DB</th>
-            <th>Tabel</th>
+            <th>Table</th>
             <th>Last Synced ID</th>
-            <th>Waktu Sync Terakhir</th>
+            <th>Last Sync Time</th>
             <th>Aksi</th>
           </tr>
         </thead>
@@ -56,7 +56,7 @@
       </table>
       <div ref="sentinelRef" class="scroll-sentinel"></div>
       <div v-if="visibleStates.length < syncTableStates.length" class="load-more-hint">
-        Menampilkan {{ visibleStates.length }} / {{ syncTableStates.length }} — scroll untuk muat lebih banyak
+        Showing {{ visibleStates.length }} / {{ syncTableStates.length }} — scroll to load more
       </div>
     </div>
   </div>

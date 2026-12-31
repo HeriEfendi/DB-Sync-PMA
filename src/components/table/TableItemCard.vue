@@ -24,7 +24,7 @@
             <span class="text-muted">{{ formatDate(tableState.lastSyncTime) }}</span>
           </span>
         </template>
-        <span v-else class="meta-item text-dim">Belum pernah sync</span>
+        <span v-else class="meta-item text-dim">Never synced</span>
       </div>
     </div>
   </label>

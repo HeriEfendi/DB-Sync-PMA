@@ -12,7 +12,7 @@
           v-if="tableFilter"
           type="button"
           class="inline-flex items-center gap-1 rounded bg-primary-soft px-2 py-0.5 text-[11px] font-medium text-ink ring-1 ring-line-hover hover:bg-surface-hover"
-          title="Klik untuk hapus filter tabel"
+          title="Click to clear the table filter"
           @click="$emit('clear-table-filter')"
         >
           <span class="font-mono">{{ tableFilter }}</span>
@@ -56,7 +56,7 @@
     <!-- Log Display Window -->
     <div ref="logContainer" class="log-window font-mono">
       <div v-if="filteredLogs.length === 0" class="empty-log">
-        <span>Belum ada log aktivitas sinkronisasi. Tekan "Mulai Sinkronisasi Data" untuk melihat alur kerja.</span>
+        <span>No sync activity yet. Click "Start Sync" to view the progress.</span>
       </div>
 
       <div

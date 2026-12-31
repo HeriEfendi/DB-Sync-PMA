@@ -5,7 +5,7 @@
   >
     <div class="sync-sidebar-header flex items-center justify-between border-b border-line px-3 py-2.5">
       <div class="flex items-center gap-2">
-        <span class="sync-sidebar-title text-[12px] font-semibold text-ink">Daftar Tabel</span>
+        <span class="sync-sidebar-title text-[12px] font-semibold text-ink">Tables</span>
         <span class="rounded bg-primary-soft px-1.5 py-0.5 text-[10px] font-mono font-medium text-ink-body">
           {{ tables.length }}
         </span>
@@ -19,7 +19,7 @@
           <Loader2 :size="11" class="animate-spin" aria-hidden="true" />
           {{ counts.processing }}
         </span>
-        <span v-if="counts.failed > 0" class="inline-flex items-center gap-1 text-rose-400" title="Gagal">
+        <span v-if="counts.failed > 0" class="inline-flex items-center gap-1 text-rose-400" title="Failed">
           <XCircle :size="11" aria-hidden="true" />
           {{ counts.failed }}
         </span>

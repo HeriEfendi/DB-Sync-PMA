@@ -331,7 +331,7 @@
 /* navbar component styles, centralized from Navbar.vue */
 [data-ui="navbar"] .navbar, [data-ui="navbar"].navbar {
   display: grid;
-  grid-template-columns: auto auto minmax(300px, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   column-gap: 12px;
   align-items: center;
   padding: 12px 24px;
@@ -394,6 +394,7 @@
   min-width: 0;
   align-items: center;
   gap: 10px;
+  justify-self: end;
 }
 
 [data-ui="navbar"] .profile-select, [data-ui="navbar"].profile-select {
@@ -412,13 +413,14 @@
 
 [data-ui="navbar"] .profile-route, [data-ui="navbar"].profile-route {
   display: flex;
-  flex: 1 1 auto;
+  justify-self: center;
   min-width: 0;
   align-items: center;
   gap: 6px;
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: 650;
   white-space: nowrap;
 }
 
@@ -862,8 +864,8 @@
 
 [data-ui="tables"] .table-checkbox-grid, [data-ui="tables"].table-checkbox-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
 }
 
 [data-ui="tables"] .show-more-tables, [data-ui="tables"].show-more-tables {
@@ -875,11 +877,11 @@
 
 [data-ui="tables"] .table-checkbox-card, [data-ui="tables"].table-checkbox-card {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  padding: 10px 12px;
+  padding: 7px 10px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.12s ease, border-color 0.12s ease;
@@ -919,14 +921,16 @@
 
 [data-ui="tables"] .table-card-body, [data-ui="tables"].table-card-body {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
   min-width: 0;
   flex: 1;
 }
 
 [data-ui="tables"] .table-name-text, [data-ui="tables"].table-name-text {
   display: block;
+  flex: 1;
   font-size: 0.82rem;
   font-weight: 600;
   font-family: 'JetBrains Mono', monospace;
@@ -938,6 +942,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
   font-size: 0.69rem;
   flex-wrap: wrap;
 }
@@ -1640,9 +1645,9 @@
   border-radius: var(--radius-md);
   background: var(--bg-input);
 }
-[data-ui="tables"] .table-checkbox-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 7px; }
+[data-ui="tables"] .table-checkbox-grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 [data-ui="tables"] .table-name-text { font-size: .76rem; }
-[data-ui="tables"] .table-checkbox-card { gap: 8px; padding: 8px 10px; }
+[data-ui="tables"] .table-checkbox-card { gap: 10px; padding: 7px 10px; }
 
 /* Right Pane: Sync Inspector Panel */
 .workflow-grid > [data-ui="sync"] {
@@ -1885,23 +1890,36 @@
 
 @media (max-width: 900px) {
   [data-ui="connection"] .card-header { align-items: flex-start; flex-direction: column; gap: 8px; }
-  [data-ui="tables"] .table-tools-bar { align-items: stretch; }
-  [data-ui="tables"] .table-search-box { min-width: 120px; }
 }
 @media (max-width: 1050px) {
-  [data-ui="navbar"].navbar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand status" "profile actions"; row-gap: 8px; }
+  [data-ui="tables"] .table-tools-bar { align-items: center; flex-wrap: wrap; }
+  [data-ui="tables"] .table-search-box { flex: 1 1 190px; min-width: 140px; }
+  [data-ui="tables"] .table-tools-bar > .tools-divider { display: none; }
+  [data-ui="navbar"] .nav-profile { gap: 8px; }
+  [data-ui="navbar"] .profile-route { flex: 1 1 180px; }
+}
+@media (max-width: 1050px) {
+  [data-ui="navbar"].navbar {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: "brand route" "profile actions";
+    justify-content: stretch;
+    column-gap: 10px;
+    row-gap: 8px;
+  }
   [data-ui="navbar"] .nav-brand { grid-area: brand; }
-  [data-ui="navbar"] .nav-status { grid-area: status; justify-self: start; }
-  [data-ui="navbar"] .nav-profile { grid-area: profile; justify-self: start; width: min(100%, 520px); }
-  [data-ui="navbar"] .profile-actions { grid-area: actions; }
+  [data-ui="navbar"] .profile-route { grid-area: route; justify-self: end; display: flex; }
+  [data-ui="navbar"] .nav-profile { grid-area: profile; justify-self: end; width: auto; }
+  [data-ui="navbar"] .profile-actions { grid-area: actions; justify-self: start; }
 }
 @media (max-width: 620px) {
   .dashboard-body { padding: 10px; }
   .sync-status-indicator { max-width: 190px; padding: 4px 6px; }
   .sync-status-indicator strong { max-width: 75px; }
-  [data-ui="navbar"].navbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "status" "profile" "actions"; gap: 8px; padding: 10px; }
+  [data-ui="navbar"].navbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "route" "profile" "actions"; gap: 8px; padding: 10px; }
+  [data-ui="navbar"] .profile-route { justify-self: start; }
   [data-ui="navbar"] .nav-status { flex-wrap: wrap; }
   [data-ui="navbar"] .nav-profile { width: 100%; }
+  [data-ui="navbar"] .nav-profile .base-select { flex: 1; min-width: 0; }
   [data-ui="navbar"] .profile-actions { justify-content: flex-start; flex-wrap: wrap; }
   [data-ui="navbar"] .profile-actions .btn { flex: 1; }
   [data-ui="navbar"] .brand-subtitle { display: none; }
@@ -1935,10 +1953,12 @@
 [data-ui="connection"] .docker-help { margin: 3px 0 0; color: var(--text-muted); font-size: 10px; }
 
 @media (max-width: 760px) {
-  [data-ui="tables"] .table-checkbox-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="tables"] .table-card-body { gap: 8px; }
+  [data-ui="tables"] .table-card-meta { gap: 6px; }
 }
 @media (max-width: 480px) {
-  [data-ui="tables"] .table-checkbox-grid { grid-template-columns: minmax(0, 1fr); }
+  [data-ui="tables"] .table-card-body { align-items: flex-start; flex-direction: column; gap: 3px; }
+  [data-ui="tables"] .table-card-meta { flex-wrap: wrap; }
 }
 
 /* Shared control sizing: keep selects, fields, and action buttons aligned. */
@@ -1966,6 +1986,18 @@
 [data-ui="sync"] .options-row .btn-sm.console-trigger { height: 32px; }
 [data-ui="tables"] .table-select-container { flex: 1 1 0%; min-height: 0; max-height: none; overflow-y: auto; }
 [data-ui="tables"] .table-name-text { font-size: .76rem; }
+
+/* Stack the sync controls below a compact table list on narrow windows. */
+@media (max-width: 980px) {
+  .dashboard-body { min-height: 0; overflow-x: hidden; overflow-y: auto; }
+  .workflow-grid { flex: 0 0 auto; min-height: auto; overflow: visible; }
+  .workflow-grid > [data-ui="tables"] { height: auto; min-height: 0; overflow: visible; }
+  .workflow-grid > [data-ui="sync"] { height: auto; min-height: 0; overflow: visible; }
+  [data-ui="tables"] .table-select-container {
+    flex: 0 1 auto;
+    max-height: min(28vh, 220px);
+  }
+}
 
 @media (max-height: 620px) {
   .dashboard-body { overflow-y: auto; }

@@ -6,50 +6,33 @@
       </div>
       <div class="brand-text">
         <h1 class="brand-title">DB-Sync <span class="badge-tag">v{{ displayVersion }}</span></h1>
-        <p class="brand-subtitle">PMA Remote &rarr; MySQL Lokal</p>
+        <p class="brand-subtitle">Remote PMA &rarr; Local MySQL</p>
       </div>
     </div>
 
-    <div class="nav-status">
-      <!-- Remote PMA Badge -->
-      <button class="status-pill" :class="pmaStatus.connected ? 'pill-success' : 'pill-muted'" type="button" :disabled="testingPma" title="Klik untuk mengetes koneksi PMA" @click="$emit('test-pma')">
-        <span v-if="testingPma" class="spin-sm"></span>
-        <span v-else class="dot" :class="{ pulse: pmaStatus.connected }"></span>
-        <span class="label">PMA:</span>
-        <span class="value">{{ pmaStatus.connected ? 'Terhubung' : 'Terputus' }}</span>
-      </button>
-
-      <!-- Local MySQL Badge -->
-      <button class="status-pill" :class="localStatus.connected ? 'pill-success' : 'pill-muted'" type="button" :disabled="testingLocal" title="Klik untuk mengetes koneksi MySQL lokal" @click="$emit('test-local')">
-        <span v-if="testingLocal" class="spin-sm"></span>
-        <span v-else class="dot" :class="{ pulse: localStatus.connected }"></span>
-        <span class="label">MySQL Lokal:</span>
-        <span class="value">{{ localStatus.connected ? 'Terhubung' : 'Terputus' }}</span>
-      </button>
-    </div>
+    <p class="profile-route">
+      {{ remoteDatabase || 'Remote not configured' }}
+      <span aria-hidden="true">→</span>
+      {{ localDatabase || 'Local not configured' }}
+    </p>
 
     <div class="nav-profile">
-      <p class="profile-route">
-        {{ remoteDatabase || 'Remote belum diatur' }}
-        <span aria-hidden="true">→</span>
-        {{ localDatabase || 'Lokal belum diatur' }}
-      </p>
-      <label class="sr-only" for="main-connection-select">Pilih koneksi database</label>
+        <label class="sr-only" for="main-connection-select">Select database connection</label>
       <BaseSelect
         id="main-connection-select"
         :model-value="selectedPreset"
         :options="presetSelectOptions"
         direction="down"
-        placeholder="Pilih koneksi tersimpan"
-        aria-label="Pilih koneksi database"
+        placeholder="Select saved connection"
+        aria-label="Select database connection"
         trigger-class="w-[180px] max-w-[180px]"
         @update:model-value="$emit('select-preset', $event)"
       />
     </div>
 
     <div class="profile-actions">
-      <button class="btn btn-secondary btn-sm" type="button" @click="$emit('edit-config')">Edit Koneksi</button>
-      <button class="btn btn-primary btn-sm" type="button" @click="$emit('create-profile')">Buat Profil</button>
+      <button class="btn btn-secondary btn-sm" type="button" @click="$emit('edit-config')">Edit Connection</button>
+      <button class="btn btn-primary btn-sm" type="button" @click="$emit('create-profile')">New Profile</button>
       <button
         class="btn btn-secondary btn-sm w-[var(--control-height)] !px-0"
         type="button"
@@ -73,14 +56,6 @@ import BaseSelect from './common/BaseSelect.vue';
 import { useTheme } from '../composables/useTheme.js';
 
 const props = defineProps({
-  pmaStatus: {
-    type: Object,
-    default: () => ({ connected: false }),
-  },
-  localStatus: {
-    type: Object,
-    default: () => ({ connected: false }),
-  },
   isSyncing: {
     type: Boolean,
     default: false,
@@ -89,8 +64,6 @@ const props = defineProps({
     type: String,
     default: '',
   },
-  testingPma: { type: Boolean, default: false },
-  testingLocal: { type: Boolean, default: false },
   selectedPreset: { type: String, default: '' },
   presetOptions: { type: Object, default: () => ({}) },
   remoteDatabase: { type: String, default: '' },
@@ -110,5 +83,5 @@ const presetSelectOptions = computed(() =>
   Object.keys(props.presetOptions || {}).map((name) => ({ value: name, label: name }))
 );
 
-defineEmits(['trigger-sync', 'test-pma', 'test-local', 'select-preset', 'edit-config', 'create-profile']);
+defineEmits(['trigger-sync', 'select-preset', 'edit-config', 'create-profile']);
 </script>

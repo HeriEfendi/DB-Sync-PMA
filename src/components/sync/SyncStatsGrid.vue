@@ -4,7 +4,7 @@
       <span class="stat-value text-emerald">
         {{ isSyncing ? formatNumber(syncProgress.totalSyncedAllTables) : formatNumber(stats.totalSynced) }}
       </span>
-      <span class="stat-label">{{ isSyncing ? 'Baris Masuk (Live)' : 'Total Data Disinkron' }}</span>
+      <span class="stat-label">{{ isSyncing ? 'Rows Processed (Live)' : 'Total Rows Synced' }}</span>
     </div>
 
     <div v-if="isSyncing" class="stat-card stat-live stat-card-current-table">
@@ -18,16 +18,16 @@
 
     <div v-else class="stat-card">
       <span class="stat-value text-cyan">{{ formatDuration(stats.lastDuration) }}</span>
-      <span class="stat-label">Durasi Terakhir</span>
+      <span class="stat-label">Last Duration</span>
     </div>
 
     <div v-if="!isSyncing" class="stat-card">
       <span class="stat-value text-amber">{{ formatTime(stats.lastSyncTime) }}</span>
-      <span class="stat-label">Waktu Sinkron Terakhir</span>
+      <span class="stat-label">Last Sync Time</span>
     </div>
     <div v-else class="stat-card stat-live">
       <span class="stat-value text-amber">{{ elapsedDisplay }}</span>
-      <span class="stat-label">Waktu Berjalan</span>
+      <span class="stat-label">Elapsed Time</span>
     </div>
   </div>
 </template>
