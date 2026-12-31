@@ -1,12 +1,12 @@
 <template>
   <aside
-    class="sync-sidebar flex w-full shrink-0 flex-col border-t border-[#232936] bg-[#0b0f18] md:w-[290px] md:border-l md:border-t-0 lg:w-[310px]"
+    class="sync-sidebar flex w-full shrink-0 flex-col border-t border-line bg-surface-input md:w-[290px] md:border-l md:border-t-0 lg:w-[310px]"
     aria-label="Status sinkronisasi tabel"
   >
-    <div class="sync-sidebar-header flex items-center justify-between border-b border-[#232936] px-3 py-2.5">
+    <div class="sync-sidebar-header flex items-center justify-between border-b border-line px-3 py-2.5">
       <div class="flex items-center gap-2">
-        <span class="sync-sidebar-title text-[12px] font-semibold text-[#edf0f7]">Daftar Tabel</span>
-        <span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-[#cbd5e1]">
+        <span class="sync-sidebar-title text-[12px] font-semibold text-ink">Daftar Tabel</span>
+        <span class="rounded bg-primary-soft px-1.5 py-0.5 text-[10px] font-mono font-medium text-ink-body">
           {{ tables.length }}
         </span>
       </div>
@@ -26,7 +26,7 @@
       </div>
     </div>
 
-    <div class="sync-sidebar-tabs flex items-center gap-1 border-b border-[#232936] px-2.5 py-1.5">
+    <div class="sync-sidebar-tabs flex items-center gap-1 border-b border-line px-2.5 py-1.5">
       <button
         v-for="tab in filterTabs"
         :key="tab.key"
@@ -34,8 +34,8 @@
         :class="[
           'rounded px-2 py-0.5 text-[10px] font-medium transition-colors',
           statusFilter === tab.key
-            ? 'bg-[var(--primary-light)] text-[#c5cdff] ring-1 ring-[#7887ff]/40'
-            : 'text-[#94a3b8] hover:bg-white/5 hover:text-[#e2e8f0]',
+            ? 'bg-primary-soft text-ink ring-1 ring-line-hover'
+            : 'text-ink-muted hover:bg-surface-hover hover:text-ink',
         ]"
         @click="statusFilter = tab.key"
       >
@@ -47,7 +47,7 @@
     <div class="min-h-0 flex-1 overflow-y-auto p-1.5">
       <div
         v-if="filteredTables.length === 0"
-        class="px-2 py-6 text-center text-[11px] italic text-[#64748b]"
+        class="px-2 py-6 text-center text-[11px] italic text-ink-dim"
       >
         Tidak ada tabel pada filter ini.
       </div>
@@ -58,14 +58,14 @@
         type="button"
         :title="item.detail ? `${item.name} — ${item.detail}` : item.name"
         :class="[
-          'mb-1 flex w-full items-start gap-2 rounded-[5px] border px-2.5 py-1.5 text-left transition-colors',
+          'mb-1 flex w-full items-start gap-2 rounded-sm border px-2.5 py-1.5 text-left transition-colors',
           selectedTable === item.name
-            ? 'border-[#7887ff]/50 bg-[var(--primary-light)]'
+            ? 'border-line-strong bg-primary-soft'
             : item.status === 'failed'
               ? 'border-rose-500/30 bg-rose-500/5 hover:bg-rose-500/10'
               : item.status === 'processing'
                 ? 'border-sky-500/30 bg-sky-500/5 hover:bg-sky-500/10'
-                : 'border-transparent hover:border-white/10 hover:bg-white/5',
+                : 'border-transparent hover:border-line hover:bg-surface-hover',
         ]"
         @click="toggleTableSelect(item.name)"
       >
@@ -92,7 +92,7 @@
         <CircleDashed
           v-else
           :size="14"
-          class="mt-0.5 shrink-0 text-[#64748b]"
+          class="mt-0.5 shrink-0 text-ink-dim"
         />
 
         <div class="min-w-0 flex-1">
@@ -101,12 +101,12 @@
               :class="[
                 'truncate font-mono text-[11px]',
                 item.status === 'failed'
-                  ? 'font-semibold text-rose-200'
+                  ? 'font-semibold text-status-danger'
                   : item.status === 'processing'
-                    ? 'font-semibold text-sky-200'
+                    ? 'font-semibold text-status-info'
                     : item.status === 'completed'
-                      ? 'text-[#e2e8f0]'
-                      : 'text-[#94a3b8]',
+                      ? 'text-ink'
+                      : 'text-ink-muted',
               ]"
             >
               {{ item.name }}
@@ -124,7 +124,7 @@
             v-if="item.detail"
             :class="[
               'mt-0.5 truncate text-[10px]',
-              item.status === 'failed' ? 'text-rose-300/90' : 'text-[#64748b]',
+              item.status === 'failed' ? 'text-status-danger/90' : 'text-ink-dim',
             ]"
           >
             {{ item.detail }}
@@ -228,7 +228,7 @@ export default {
         case 'skipped':
           return 'bg-amber-500/15 text-amber-300';
         default:
-          return 'bg-white/5 text-[#64748b]';
+          return 'bg-primary-soft text-ink-dim';
       }
     },
   },

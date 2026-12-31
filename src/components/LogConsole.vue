@@ -11,7 +11,7 @@
         <button
           v-if="tableFilter"
           type="button"
-          class="inline-flex items-center gap-1 rounded bg-[var(--primary-light)] px-2 py-0.5 text-[11px] font-medium text-[#c5cdff] ring-1 ring-[#7887ff]/40 hover:bg-[#7887ff]/25"
+          class="inline-flex items-center gap-1 rounded bg-primary-soft px-2 py-0.5 text-[11px] font-medium text-ink ring-1 ring-line-hover hover:bg-surface-hover"
           title="Klik untuk hapus filter tabel"
           @click="$emit('clear-table-filter')"
         >

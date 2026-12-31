@@ -49,6 +49,7 @@
               :stats="stats"
               :sync-progress="syncProgress"
               :sync-table-states="tableStates"
+              :show-states-card="false"
               @start-sync="handleStartSync"
               @stop-sync="handleStopSync"
               @update:sync-mode="syncMode = $event"
@@ -58,6 +59,12 @@
               @open-console="openConsole"
             />
           </div>
+
+          <SyncTableStatesCard
+            :sync-table-states="tableStates"
+            @reset-state="handleResetTableState"
+            @reset-all="handleResetAllTableStates"
+          />
 
           <!-- Connection Configuration Modal -->
           <div v-show="showConnectionModal" class="connection-modal-backdrop" @click.self="showConnectionModal = false">
@@ -132,6 +139,7 @@ import Navbar from './components/Navbar.vue';
 import ConnectionConfigSection from './components/ConnectionConfigSection.vue';
 import TableConfig from './components/TableConfig.vue';
 import SyncControl from './components/SyncControl.vue';
+import SyncTableStatesCard from './components/sync/SyncTableStatesCard.vue';
 import ConsoleModal from './components/modals/ConsoleModal.vue';
 import ActionDialogModal from './components/modals/ActionDialogModal.vue';
 import ToastNotificationStack from './components/modals/ToastNotificationStack.vue';

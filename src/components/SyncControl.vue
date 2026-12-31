@@ -105,6 +105,7 @@
     </div>
 
     <SyncTableStatesCard
+      v-if="showStatesCard"
       :sync-table-states="syncTableStates"
       @reset-state="$emit('reset-table-state', $event)"
       @reset-all="$emit('reset-all-table-states')"
@@ -144,6 +145,7 @@ const rowLimitOptions = [
 const props = defineProps({
   isSyncing: { type: Boolean, default: false },
   logCount: { type: Number, default: 0 },
+  showStatesCard: { type: Boolean, default: true },
   autoSyncInterval: { type: Number, default: 0 },
   syncMode: { type: String, default: 'incremental' },
   rowLimit: { type: Number, default: 0 },

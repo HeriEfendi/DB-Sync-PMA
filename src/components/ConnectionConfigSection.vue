@@ -1,73 +1,97 @@
 <template>
-  <div data-ui="connection" class="glass-panel config-card">
-    <div class="card-header">
-      <div class="title-wrap">
-        <h3>Konfigurasi Database</h3>
-        <p class="subtitle">Atur kredensial remote PMA dan MySQL lokal untuk sinkronisasi.</p>
-      </div>
-
-      <div class="preset-controls">
+  <div data-ui="connection" class="connection-settings">
+    <aside class="connection-settings-nav" role="tablist" aria-label="Kategori konfigurasi database">
+      <div class="connection-nav-group">
+        <span class="eyebrow px-2.5 pb-1">Koneksi</span>
         <button
           type="button"
-          class="btn btn-secondary btn-sm"
-          title="Simpan perubahan ke preset yang dipilih"
-          :disabled="!selectedPresetName"
-          @click="updatePreset"
+          role="tab"
+          :aria-selected="activeTab === 'remote'"
+          data-tab="remote"
+          class="connection-nav-item"
+          :class="{ active: activeTab === 'remote' }"
+          @click="activeTab = 'remote'"
         >
-          Simpan
+          <Globe :size="15" aria-hidden="true" />
+          <span>Remote PMA</span>
         </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="activeTab === 'local'"
+          data-tab="local"
+          class="connection-nav-item"
+          :class="{ active: activeTab === 'local' }"
+          @click="activeTab = 'local'"
+        >
+          <Server :size="15" aria-hidden="true" />
+          <span>MySQL Lokal</span>
+        </button>
+      </div>
+
+      <div class="connection-preset-meta">
+        <span class="eyebrow">Profil Aktif</span>
+        <strong class="truncate text-[12px] font-semibold text-ink">
+          {{ selectedPresetName || 'Belum dipilih' }}
+        </strong>
+      </div>
+    </aside>
+
+    <div class="connection-settings-body">
+      <div class="connection-settings-content">
+        <div class="connection-section-head">
+          <h3>{{ activeTab === 'remote' ? 'Koneksi Remote PMA' : 'Koneksi MySQL Lokal' }}</h3>
+          <p class="subtitle">
+            {{
+              activeTab === 'remote'
+                ? 'Atur URL phpMyAdmin, kredensial login, dan database sumber.'
+                : 'Atur host, port, kredensial, dan target database lokal.'
+            }}
+          </p>
+        </div>
+
+        <PmaConnectionTab
+          v-show="activeTab === 'remote'"
+          :config="pmaConfig"
+          @update:config="$emit('update:pma-config', $event)"
+        />
+
+        <LocalConnectionTab
+          v-show="activeTab === 'local'"
+          :config="localConfig"
+          @update:config="$emit('update:local-config', $event)"
+        />
+      </div>
+
+      <footer class="connection-settings-footer">
         <button
           class="btn btn-danger btn-sm"
           type="button"
           :disabled="!selectedPresetName"
           @click="deletePreset"
         >
-          Hapus
+          <Trash2 :size="13" aria-hidden="true" />
+          <span>Hapus Profil</span>
         </button>
-      </div>
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          title="Simpan perubahan ke preset yang dipilih"
+          :disabled="!selectedPresetName"
+          @click="updatePreset"
+        >
+          <Save :size="13" aria-hidden="true" />
+          <span>Simpan Perubahan</span>
+        </button>
+      </footer>
     </div>
-
-    <div class="tab-header" role="tablist" aria-label="Tab konfigurasi database">
-      <button
-        type="button"
-        role="tab"
-        :aria-selected="activeTab === 'remote'"
-        data-tab="remote"
-        class="tab-btn"
-        :class="{ active: activeTab === 'remote' }"
-        @click="activeTab = 'remote'"
-      >
-        <span>Remote PMA</span>
-      </button>
-      <button
-        type="button"
-        role="tab"
-        :aria-selected="activeTab === 'local'"
-        data-tab="local"
-        class="tab-btn"
-        :class="{ active: activeTab === 'local' }"
-        @click="activeTab = 'local'"
-      >
-        <span>MySQL Lokal</span>
-      </button>
-    </div>
-
-    <PmaConnectionTab
-      v-show="activeTab === 'remote'"
-      :config="pmaConfig"
-      @update:config="$emit('update:pma-config', $event)"
-    />
-
-    <LocalConnectionTab
-      v-show="activeTab === 'local'"
-      :config="localConfig"
-      @update:config="$emit('update:local-config', $event)"
-    />
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted, watch } from 'vue';
+import { Globe, Save, Server, Trash2 } from 'lucide-vue-next';
 import { usePresets } from '../composables/usePresets.js';
 import PmaConnectionTab from './connection/PmaConnectionTab.vue';
 import LocalConnectionTab from './connection/LocalConnectionTab.vue';
@@ -122,22 +146,14 @@ watch(() => props.selectedPreset, (val) => {
 
 onMounted(() => {
   loadPresetList();
-  const lastPreset = localStorage.getItem('db_sync_last_preset');
-  if (lastPreset && presets.value[lastPreset]) {
-    selectedPresetName.value = lastPreset;
-    emit('update:selected-preset', lastPreset);
-    const p = presets.value[lastPreset];
-    if ((!props.pmaConfig?.url || !props.pmaConfig?.database) && p?.pmaConfig) {
-      emit('update:pma-config', { ...p.pmaConfig });
-    }
-    if (!props.localConfig?.database && p?.localConfig) {
-      emit('update:local-config', { ...p.localConfig });
-    }
-  } else {
-    selectedPresetName.value = '';
-    emit('update:selected-preset', '');
-  }
 });
 
-defineExpose({ presets, selectPreset, createPreset, updatePreset, deletePreset });
+defineExpose({
+  presets,
+  selectedPresetName,
+  createPreset,
+  selectPreset,
+  updatePreset,
+  deletePreset,
+});
 </script>
